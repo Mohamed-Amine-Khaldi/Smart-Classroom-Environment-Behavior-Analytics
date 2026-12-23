@@ -72,6 +72,9 @@ The platform integrates:
 - [ ] **Phase 7: Analytics Dashboard & Recommendations** (Interactive Streamlit platform with Plotly)
 
 ---
+### 📜 Version History
+- **v1.0 (22 Dec 2026):** Initial hardware smoke test (ESP32-S3 + OLED).
+- **v1.1 (23 Dec 2026):** Verified physical AHT20 sensor data (19.2°C) and status indicators.
 
 ## 👨‍💻 Author
 
