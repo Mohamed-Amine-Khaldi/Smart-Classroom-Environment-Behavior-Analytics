@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Project Status](https://img.shields.io/badge/Status-Active%20Development-orange?style=for-the-badge)
+![Project Status](https://img.shields.io/badge/Status-Active%20Hardware%20Design-orange?style=for-the-badge)
 ![Focus](https://img.shields.io/badge/Domain-Data%20Analytics%20%26%20Telemetry-blue?style=for-the-badge)
 ![Hardware](https://img.shields.io/badge/Hardware-ESP32--S3--N16R8-red?style=for-the-badge)
 ![Academic](https://img.shields.io/badge/Academic-BSc%20Graduation%20Project-green?style=for-the-badge)
@@ -17,65 +17,78 @@
 
 ## 📌 Project Overview
 
-This project is a **Bachelor's Graduation Project in Computer Science and Technology**. Its core mission is to treat the physical classroom as a live data source—collecting environmental telemetry, student comfort feedback, and behavioral observations to uncover actionable insights for academic space optimization.
+This project is a **Bachelor's Graduation Project in Computer Science and Technology**. Its core mission is to treat the physical university classroom as an active data environment—acquiring microclimate telemetry, ambient lighting, acoustic noise levels, and computer vision student behavior to uncover actionable insights for academic space optimization.
 
-The system operates as a cohesive **Data Analytics architecture**:
-- **Data Acquisition:** Real-time edge sensor telemetry (microclimate, lighting, acoustics) combined with computer vision behavioral observations.
-- **Data Engineering & Storage:** Python backend pipeline structuring and persisting historical time-series and occupancy metrics in PostgreSQL.
-- **Analytics & Visualization:** Interactive dashboards displaying descriptive statistics, diagnostic correlations, student feedback alignment, and optimization insights.
-
----
-
-## 🚀 Current Progress (24 December 2026)
-
-> **Latest Update:** Physical hardware prototyping on breadboard has been verified with live sensor data (`19.2°C` ambient reading on SSD1306 OLED). To eliminate fragile jumper wires and ensure product-grade reliability for classroom deployment and defense, the circuit has now transitioned to a **Custom PCB Design** in EasyEDA (`hardware_design/`), integrating the BH1750 ambient light sensor and Wi-Fi configuration push button.
+The system is engineered as a robust **Data Analytics pipeline**:
+- **Data Ingestion:** Real-time edge acquisition (microclimate, lighting, sound levels) and camera-based behavioral tracking.
+- **Data Engineering:** High-throughput Python backend streaming and persisting structured time-series metrics into PostgreSQL.
+- **Analytics & Intelligence:** Interactive business intelligence dashboards correlating environmental factors with student occupancy, attention, and anonymous feedback.
 
 ---
 
-## 🔌 Hardware Pinout & Architecture
+## 🔄 Engineering Evolution: Transition from Breadboard to Custom PCB
 
-| Component | Purpose | Pin Mapping (ESP32-S3) | Protocol / Bus |
-| :--- | :--- | :--- | :--- |
-| **SSD1306 OLED (0.96")** | Live local telemetry display | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C (`0x3C`) |
-| **AHT20 + BMP280** | Temperature, Humidity & Pressure | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C (`0x38` / `0x76`) |
-| **GY-30 (BH1750)** | Ambient light intensity (Lux) | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C (`0x23`) |
-| **INMP441 Microphone** | Classroom acoustic noise level | `SCK`: **GPIO 15** \| `WS`: **GPIO 16** \| `SD`: **GPIO 17** | I2S Digital Audio |
-| **Status Indicators** | Green (Connected) / Red (Alert/Config) | `Green`: **GPIO 1** \| `Red`: **GPIO 2** | Digital Output (220Ω) |
-| **Config Button** | Trigger Wi-Fi setup portal | `Button`: **GPIO 42** | Digital Input (`PULLUP`) |
+Following successful initial breadboard validation, the physical hardware underwent a critical engineering transition to a **Custom 2-Layer PCB Shield (95mm × 80mm)** designed in EasyEDA (`hardware_design/`).
+
+### Why Transition to a Custom PCB?
+1. **Field Reliability & Defense Portability:** Traditional solderless breadboards with 20+ flying DuPont wires are fragile. Transporting the system to the graduation defense or deploying it in a live classroom risks loose connections, electrical noise, and power drops. A printed circuit board permanently embeds connections in solid copper traces.
+2. **Thermal & Noise Isolation:** Microcontrollers like the ESP32-S3 generate ambient heat during wireless transmission. On the custom PCB, the AHT20+BMP280 temperature sensor is intentionally isolated in the bottom-right quadrant, far away from the ESP32's power regulator, ensuring accurate temperature readings.
+3. **Modular Plug-and-Play Architecture (Zero Component Soldering):** Instead of permanently soldering expensive sensors directly to the board, the PCB incorporates standard 2.54mm female header sockets. The ESP32-S3, SSD1306 OLED, AHT20+BMP280, BH1750, and INMP441 plug directly into sockets like modular blocks, protecting components while allowing instant maintenance.
+4. **Integrated UI Controls:** The PCB routes onboard status LEDs (Green on GPIO 1, Red on GPIO 2 with 220Ω resistors) and a dedicated tactile push button (GPIO 42) for triggering local Wi-Fi configuration.
+
+---
+
+## 🔌 Hardware Pinout & Bus Architecture
+
+| Component | Purpose | ESP32-S3 Pin Mapping | Protocol / Bus | Operating Voltage |
+| :--- | :--- | :--- | :--- | :--- |
+| **SSD1306 OLED (0.96")** | Local status & live telemetry display | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C Bus (`0x3C`) | 3.3V |
+| **AHT20 + BMP280** | Temperature, Humidity & Atmospheric Pressure | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C Bus (`0x38` / `0x76`) | 3.3V |
+| **GY-30 (BH1750)** | Ambient classroom illumination (Lux) | `SDA`: **GPIO 4** \| `SCL`: **GPIO 5** | I2C Bus (`0x23`) | 3.3V |
+| **INMP441 MEMS Mic** | Classroom acoustic noise monitoring | `SCK`: **GPIO 15** \| `WS`: **GPIO 16** \| `SD`: **GPIO 17** | I2S Digital Audio | 3.3V |
+| **Status LEDs (×2)** | Green (Wi-Fi Online) / Red (Config Mode/Alert) | `Green`: **GPIO 1** \| `Red`: **GPIO 2** | Digital Output (220Ω) | 3.3V |
+| **Tactile Button** | Trigger Wi-Fi configuration portal | `Button`: **GPIO 42** | Digital Input (`PULLUP`) | 3.3V |
 
 ---
 
 ## 📂 Repository Structure
 
     Smart-Classroom-Environment-Behavior-Analytics/
-    ├── docs/                  # Prototype photography & schematic exports
-    ├── esp32_code/            # C++ embedded code for ESP32-S3 sensor acquisition
-    ├── hardware_design/       # EasyEDA source files (.json) & PCB production artifacts
-    └── README.md              # Project documentation & progress log
+    ├── docs/                  # Hardware photography, schematics, and 3D renders
+    ├── esp32_code/            # Embedded C++ code for ESP32-S3 sensor acquisition
+    ├── hardware_design/       # EasyEDA source schematics (.json) and PCB layout artifacts
+    └── README.md              # Project documentation, architecture, and version log
 
 ---
 
-## 📸 Hardware Evolution & Documentation
+## 📸 Visual Hardware Evolution
 
-### 1. Initial Breadboard Verification (`v1.1`)
+### 1. Proof of Concept: Initial Breadboard Verification (`v1.1`)
 <div align="center">
   <img src="docs/prototype_v1.jpg" alt="Breadboard Prototype" width="550" />
-  <p><i>Figure 1: Live breadboard verification displaying ambient AHT20 temperature (19.2°C) on the SSD1306 OLED.</i></p>
+  <p><i>Figure 1: Initial breadboard verification showing live ambient temperature (19.2°C) on the SSD1306 OLED with active status indicators.</i></p>
 </div>
 
-### 2. Custom PCB Schematic (`v1.2`)
+### 2. Electrical Schematic: Circuit Architecture (`v1.2`)
 <div align="center">
   <img src="docs/schematic.png" alt="EasyEDA Circuit Schematic" width="750" />
-  <p><i>Figure 2: Full EasyEDA schematic unifying all sensors, OLED, LEDs, and push button to replace loose breadboard jumpers.</i></p>
+  <p><i>Figure 2: Complete EasyEDA circuit schematic organizing the shared I2C telemetry bus, I2S microphone interface, and UI peripherals.</i></p>
+</div>
+
+### 3. Production Design: 3D Model of the Custom PCB (`v1.3`)
+<div align="center">
+  <img src="docs/pcb_3d.png" alt="Custom PCB 3D Render" width="700" />
+  <p><i>Figure 3: Photorealistic 3D render of the custom double-sided PCB shield (95mm × 80mm) with modular sockets and component layout.</i></p>
 </div>
 
 ---
 
 ## 📜 Version History
 
-- **v1.0 (22 December 2026):** Initial hardware smoke test (ESP32-S3 + SSD1306 OLED + Status LEDs).
-- **v1.1 (23 December 2026):** Verified real-time ambient telemetry (AHT20: 19.2°C) on physical breadboard.
-- **v1.2 (24 December 2026):** Completed full EasyEDA circuit schematic (`docs/schematic.png` & `hardware_design/`) integrating BH1750 and push button to transition to a custom PCB.
+- **v1.0:** Initial hardware smoke test (ESP32-S3 + SSD1306 OLED + Dual LEDs).
+- **v1.1:** Validated live ambient telemetry on breadboard (AHT20: 19.2°C).
+- **v1.2:** Completed EasyEDA schematic (`docs/schematic.png` & `hardware_design/`) unifying all sensor modules, OLED, and push button.
+- **v1.3:** Finished 2-layer PCB layout routing, floorplanning, and 3D photorealistic modeling (`docs/pcb_3d.png`) for production readiness.
 
 ---
 
