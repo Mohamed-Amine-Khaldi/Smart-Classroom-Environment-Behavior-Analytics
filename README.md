@@ -54,7 +54,7 @@ Following successful initial breadboard validation, the physical hardware underw
 ## 📂 Repository Structure
 
     Smart-Classroom-Environment-Behavior-Analytics/
-    ├── docs/                  # Hardware photography, schematics, and 3D renders
+    ├── docs/                  # Hardware photography, schematics, PCB layouts, and 3D renders
     ├── esp32_code/            # Embedded C++ code for ESP32-S3 sensor acquisition
     ├── hardware_design/       # EasyEDA source schematics (.json) and PCB layout artifacts
     └── README.md              # Project documentation, architecture, and version log
@@ -75,10 +75,22 @@ Following successful initial breadboard validation, the physical hardware underw
   <p><i>Figure 2: Complete EasyEDA circuit schematic organizing the shared I2C telemetry bus, I2S microphone interface, and UI peripherals.</i></p>
 </div>
 
-### 3. Production Design: 3D Model of the Custom PCB (`v1.3`)
+### 3. PCB Floorplanning: Component Placement (`v1.3`)
 <div align="center">
-  <img src="docs/pcb_3d.png" alt="Custom PCB 3D Render" width="700" />
-  <p><i>Figure 3: Photorealistic 3D render of the custom double-sided PCB shield (95mm × 80mm) with modular sockets and component layout.</i></p>
+  <img src="docs/pcb_placement.png" alt="PCB Component Placement" width="650" />
+  <p><i>Figure 3: Physical component floorplanning (95mm × 80mm) optimizing display clearance, sensor thermal isolation, and user control accessibility.</i></p>
+</div>
+
+### 4. Dual-Layer Copper Routing (`v1.3`)
+<div align="center">
+  <img src="docs/pcb_routed.png" alt="2-Layer Routed PCB" width="650" />
+  <p><i>Figure 4: Completed 2-layer copper trace routing showing Top Layer (Red) and Bottom Layer (Blue) interconnects.</i></p>
+</div>
+
+### 5. Production Design: 3D Model of the Custom PCB (`v1.3`)
+<div align="center">
+  <img src="docs/pcb_3d.png" alt="Custom PCB 3D Render" width="650" />
+  <p><i>Figure 5: Photorealistic 3D render of the custom double-sided PCB shield ready for manufacturing and modular assembly.</i></p>
 </div>
 
 ---
@@ -88,7 +100,7 @@ Following successful initial breadboard validation, the physical hardware underw
 - **v1.0:** Initial hardware smoke test (ESP32-S3 + SSD1306 OLED + Dual LEDs).
 - **v1.1:** Validated live ambient telemetry on breadboard (AHT20: 19.2°C).
 - **v1.2:** Completed EasyEDA schematic (`docs/schematic.png` & `hardware_design/`) unifying all sensor modules, OLED, and push button.
-- **v1.3:** Finished 2-layer PCB layout routing, floorplanning, and 3D photorealistic modeling (`docs/pcb_3d.png`) for production readiness.
+- **v1.3:** Completed full 2-layer PCB engineering pipeline: component floorplanning (`docs/pcb_placement.png`), dual-layer copper routing (`docs/pcb_routed.png`), and 3D modeling (`docs/pcb_3d.png`).
 
 ---
 
