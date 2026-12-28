@@ -1,0 +1,15 @@
+# Operating System Files
+Thumbs.db
+.DS_Store
+
+# Arduino & Compiler Builds
+build/
+*.bin
+*.hex
+
+# Python & Environment (for upcoming backend)
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
