@@ -103,6 +103,7 @@ Following successful initial breadboard validation, the physical hardware underw
 - **v1.3:** Completed full 2-layer PCB engineering pipeline: component floorplanning (`docs/pcb_placement.png`), dual-layer copper routing (`docs/pcb_routed.png`), and 3D modeling (`docs/pcb_3d.png`).
 - **v1.4:** Integrated Wi-Fi wireless connectivity, network status LED logic (Red=Connecting, Green=Connected), and live IP telemetry on the OLED display.
 - **v1.5:** Activated INMP441 I2S acoustic microphone, implemented Peak-to-Peak noise filtering, dynamic OLED graphic VU meter, and non-blocking Wi-Fi auto-reconnect.
+- **v1.6:** Launched initial Python Data Analytics dashboard (`analytics_dashboard/`) using Streamlit, Plotly, and Pandas (live KPI cards, thermal comfort gauge, and simulated telemetry trends).
 
 ---
 
